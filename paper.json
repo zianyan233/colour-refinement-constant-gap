@@ -1,0 +1,31 @@
+{
+  "title": "A constant additive gap for distinguishing graphs by colour refinement",
+  "authors": [
+    {
+      "given-names": "Yuanhongde",
+      "family-names": "Wang",
+      "orcid": "https://orcid.org/0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-13",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "For every integer n ≥ 81 we construct two simple undirected n-vertex graphs of maximum degree at most four whose colour histograms first differ in round n−66. We attach equal cycles to six vertices of a graph of Kiefer and McKay, then switch two edges in just one copy. Adjusting the path length and the number of isolated vertices gives the same gap at every sufficiently large order. This answers the fixed-gap question at the end of §8 of Kiefer and de Mel (SODA 2026), without claiming that 66 is optimal or that both graphs are long-refinement graphs.",
+  "verification": "Lean 4.33.1: all 11 modules compiled from fresh project output, 37 standard-only core axiom reports and three axiom-free Mathlib equivalences. Two exact Python checks for n = 81 to 200; 20 base schedules.",
+  "aiDisclosure": "AI assistance was used extensively in the mathematical development, writing, formalisation and verification. This is an independent preprint, not a peer-reviewed publication.",
+  "sourceVenue": "SODA 2026",
+  "sourceUrl": "https://doi.org/10.1137/1.9781611978971.18",
+  "problemSources": [
+    {
+      "label": "SODA 2026 · Kiefer and de Mel",
+      "url": "https://doi.org/10.1137/1.9781611978971.18"
+    },
+    {
+      "label": "Authors’ full version · arXiv:2510.20802v1, §8, pp. 39–40",
+      "url": "https://arxiv.org/pdf/2510.20802v1#page=39"
+    }
+  ]
+}

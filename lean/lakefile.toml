@@ -1,0 +1,15 @@
+name = "colour_refinement_constant_gap"
+version = "1.0.0"
+defaultTargets = ["TiedTips"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "TiedTips"
+roots = [
+  "TiedPalette", "TiedBasic", "TiedRows", "TiedCols", "TiedSlow",
+  "TiedStarts", "TiedFast", "TiedDecor", "TiedBridge", "Complete", "Standard",
+]

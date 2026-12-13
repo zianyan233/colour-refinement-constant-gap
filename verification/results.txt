@@ -1,0 +1,3 @@
+PASS: 20 full base schedules, h=2..21
+PASS: n=81..200, 120 simultaneous comparisons; first difference n-66
+PASS: n=81..200, 120 independent cycle/partition checks; first difference n-66

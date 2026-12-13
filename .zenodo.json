@@ -1,0 +1,29 @@
+{
+  "title": "A constant additive gap for distinguishing graphs by colour refinement",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "description": "For every integer n ≥ 81 we construct two simple undirected n-vertex graphs of maximum degree at most four whose colour histograms first differ in round n−66. We attach equal cycles to six vertices of a graph of Kiefer and McKay, then switch two edges in just one copy. Adjusting the path length and the number of isolated vertices gives the same gap at every sufficiently large order. This answers the fixed-gap question at the end of §8 of Kiefer and de Mel (SODA 2026), without claiming that 66 is optimal or that both graphs are long-refinement graphs. Source: DOI 10.1137/1.9781611978971.18, arXiv:2510.20802v1, §8, pp. 39–40. AI assistance was used extensively in the mathematical development, writing, formalisation and verification. This is an independent preprint, not a peer-reviewed publication.",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "colour refinement",
+    "Weisfeiler–Leman",
+    "graph distinction",
+    "graph isomorphism",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1137/1.9781611978971.18",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

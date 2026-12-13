@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,hmargin=24mm,vmargin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{RGB}{19,70,96}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={A constant additive gap for distinguishing graphs by colour refinement},
+  pdfauthor={Yuanhongde Wang},
+  pdfsubject={A construction for the fixed-gap question of Kiefer and de Mel}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\bag}[1]{\{\!\{#1\}\!\}}
+\newcommand{\Hist}{\operatorname{Hist}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A constant additive gap for distinguishing\\[3pt]
+graphs by colour refinement\par}
+\vspace{8pt}
+{\large Yuanhongde Wang}\quad
+\href{https://orcid.org/0009-0002-0915-1481}{0009-0002-0915-1481}\par
+\end{center}
+\begin{abstract}
+For every $n\ge 81$ we construct two $n$-vertex graphs of maximum degree
+four whose colour histograms first differ in round $n-66$. This gives an
+affirmative answer to the fixed-gap question of Kiefer and de Mel.
+We start from a pair of vertices that separate late in a graph of
+Kiefer and McKay. We attach equal cycles at all vertices of the same
+degree as this pair, then switch two edges in just one of the graphs.
+The switch is invisible until the distinction reaches the ends of the
+attached paths. Varying the path length and the number of isolated
+vertices gives the same gap at every sufficiently large order.
+\end{abstract}
+
+\section{The question and the construction's starting point}
+
+For a finite simple undirected graph $G$, write
+\[
+ c_0^G(v)=*,\qquad
+ c_{t+1}^G(v)=\bigl(c_t^G(v),\,\bag{c_t^G(w):w\sim_G v}\bigr),
+ \qquad
+ \Hist_t(G)=\bag{c_t^G(v):v\in V(G)} .
+\]
+Double braces denote a multiset. These canonical colours agree with
+running colour refinement on $G\sqcup H$ and restricting to the two
+summands: each update uses only neighbours in the same summand.
+We compare multiplicities, not just the numbers of distinct colours.
+
+In their discussion of late distinction, Kiefer and de Mel ask whether there is a fixed $c$ such that, for every sufficiently large
+$n$, two graphs of order $n$ are first distinguished in round $n-c$
+\cite[after Theorem~8.1 and in \S9]{KdM}. This is a question about a
+pair of graphs, not the stabilisation time of a single graph.
+
+\begin{theorem}\label{thm:all}
+For every integer $n\ge81$ there are simple undirected graphs $G,H$,
+each on $n$ vertices and of maximum degree at most four, such that
+$\Hist_t(G)=\Hist_t(H)$ for every $0\le t<n-66$ and
+$\Hist_{n-66}(G)\ne\Hist_{n-66}(H)$.
+\end{theorem}
+
+\noindent
+We neither optimise $c$ nor require the two graphs to be connected
+or to be long-refinement graphs.
+
+\paragraph{The core.}
+For $h\ge2$ place two vertices, in lanes $0,1$, at each of the positions
+\begin{equation}\label{eq:rail}
+ A_1,\ldots,A_h,\ B_h,\ldots,B_1,\ D,\ C_1,\ldots,C_h .
+\end{equation}
+A position name also denotes its pair of vertices. Join successive
+positions by lane-preserving matchings. Add a rung between the lanes
+at every position except $A_1,A_h,B_h,B_1,C_1$. Join lane~$0$ of $A_1$
+to both vertices of $B_1$ and lane~$1$ of $A_1$ to both vertices of $C_1$.
+This gives a graph $F_h$ on $6h+2$ vertices. Precisely the six vertices
+of $A_h\cup B_h\cup C_h$ have degree two; all others have degree three.
+
+\newpage
+\section{When the terminal pair separates}
+
+\noindent
+\textbf{Endpoint convention.}
+The core is the first family in Kiefer and McKay
+\cite[Theorem~18]{KM}, with $k=h-2$, not a new family.
+In particular, \emph{there is a rung at $C_h$}. Notation~17 of the
+ICALP version assigns degree two to the symbol $0$, although its
+displayed edge list on p.~73:10 lists rungs only for the symbol $1$.
+The terminal $0$ has only one preceding rail neighbour per vertex,
+so we include the rung to implement the degree convention;
+see also \cite[Notation~2.2 and Theorem~2.4]{KdM}.
+We establish the timing directly for the explicit graph above.
+
+\begin{lemma}\label{lem:pair}
+The two vertices $u,v$ of $C_h$ in $F_h$ first receive different colours
+at round $T=6h+1$.
+\end{lemma}
+
+\begin{proof}
+A colour class can split but never merge with another class. Suppose
+that at round $t$ the only change to the partition was to split one
+class into $X$ and $Y$. Vertices tied at $t$ had equal counts into each
+class of round $t-1$, including $X\cup Y$. Thus in round $t+1$ their
+tie breaks exactly when their counts into $X$ differ, or equivalently
+when their counts into $Y$ differ. We track one split at each round.
+
+Write $Q_j=A_j\cup B_j\cup C_j$, and let $P_i$ be position $i$ in
+\eqref{eq:rail}, beginning with $P_1=A_1$. The complete schedule is
+\[
+\begin{array}{ccl}
+ \text{round} & \text{index order} & \text{split}\\ \hline
+ h+1-j     & j=h,\ldots,1 & Q_j\text{ from }D\cup\bigcup_{a<j}Q_a\\
+ h+j       & j=1,\ldots,h & A_j\text{ from }B_j\cup C_j\\
+ 3h+1-j    & j=h,\ldots,1 & B_j\text{ from }C_j\\
+ 3h+i      & i=1,\ldots,3h+1 & P_i\text{ into its two singletons}.
+\end{array}
+\]
+
+\emph{Columns.} The degree test isolates $Q_h$. For $j<h$ each vertex
+of $Q_j$ sees $Q_{j+1}$ once, whereas earlier columns and $D$ do not
+see it. In each exposed column the count into $Q_{j+1}$ is constant:
+between successive columns the edges are matchings, and each vertex
+in column $h$ has one neighbour in that same column. At round $h$
+the remaining class is $D$.
+
+\emph{The $A$ pairs.} Testing against $D$ separates $A_1$ from
+$B_1\cup C_1$ by counts zero and one. Next, testing against $A_{j-1}$
+reaches precisely $A_j$ within $Q_j$. No other class splits:
+the contacts along the rails and rungs are uniform within each
+existing pair, and each vertex of $B_1\cup C_1$ sees $A_1$ once.
+
+\emph{The $B,C$ pairs.} Testing against $A_h$ separates $B_h$ from
+$C_h$; subsequently $B_{j+1}$ separates $B_j$ from $C_j$ by counts
+one and zero. Other contacts with the test pair are uniform within
+each class. In particular, $A_1$ has no contact with $B_{j+1}$ for
+$j\ge1$; both lanes still see two vertices in $B_1\cup C_1$ until
+that class splits.
+
+\emph{Individual vertices.} The lanes of $A_1$ now see two and zero
+vertices in $B_1$. Thereafter the previous singleton distinguishes
+the lanes of the next position along \eqref{eq:rail}. A spoke from
+a singleton of $A_1$ hits both lanes of its target, so it cannot
+accelerate this process. These tests include $h=2$, with no interior
+column needed. The last pair splits at $3h+(3h+1)=T$.
+\end{proof}
+
+\newpage
+\section{Turning one late split into a distinction between graphs}
+
+Fix $L\ge1$. At each of the six degree-two vertices $x$ of $F_h$,
+which we call \emph{roots}, attach two paths of length $L$ starting
+at $x$. Every new vertex is private to its path. Denote the other
+ends by $a_x,b_x$. In the graph $G$ join $a_x$ to $b_x$ at every
+root, making a cycle of length $2L+1$ through $x$. Obtain $H$ from
+$G$ by the single switch
+\[
+ \{a_u b_u,\ a_v b_v\}\quad\longmapsto\quad
+ \{a_u b_v,\ a_v b_u\}.
+\]
+Here $u,v$ are the roots from Lemma~\ref{lem:pair}. Because the tip
+edges form a matching disjoint from the path edges, these graphs are
+simple even for $L=1$. Both have $6h+2+12L$ vertices. The roots have
+degree four, the other core vertices degree three, and the new vertices
+degree two.
+
+\begin{lemma}\label{lem:core}
+For any two core vertices, equality of their colours in $G$ at time $t$
+is equivalent to equality in $F_h$ at the same time.
+\end{lemma}
+\begin{proof}
+First, whenever two roots tie in $G$ at $t$, their corresponding
+attached vertices agree in colour at every common depth at $t$.
+This follows by induction: the assertion holds at zero, and roots
+tied at $t+1$ were tied at $t$, so all the corresponding vertices
+on the two cycles, including their roots, agree at $t$.
+
+Now induct on $t$ for the equivalence. It holds at zero and at one,
+since the core degrees $2,3$ become $4,3$, respectively. Assume it
+holds at $t\ge1$. The colours occurring on the core in $F_h$ and in
+$G$ are therefore in bijection by matching the colour of each vertex
+to that of the same vertex. Two tied core vertices are either both
+roots or both unadorned. In the first case the two multisets contributed
+by the attached neighbours agree by the preceding paragraph, and can
+be cancelled. Equality of the remaining neighbour multisets is exactly
+the test in $F_h$ by the bijection. Vertices previously of different
+colours cannot merge, proving the step.
+\end{proof}
+
+\begin{lemma}\label{lem:switch}
+The first differing histograms of $G$ and $H$ occur at $T+L+1$.
+\end{lemma}
+\begin{proof}
+In $G$ the two paths at a root agree in colour at each common depth
+by reflection. At depth $j$ the arms of $u$ and $v$ first differ at
+$T+j$, for $0\le j\le L$. Depth zero follows from
+Lemmas~\ref{lem:pair} and~\ref{lem:core}. For positive depths, induct
+simultaneously on the round: before $T+j$ the old colours at that depth
+and at both neighbouring depths agree across the roots. At a tip the
+other tip replaces the outward neighbour. At $T+j$ the inward neighbour
+has just acquired different colours at the preceding round, while the
+outward neighbour or other tip still agrees. Multiset cancellation
+gives the split.
+
+By induction on the round, $G$ and $H$ agree pointwise through $T+L$:
+the only four changed neighbour lists exchange tips, and all four
+tips in $G$ agree through $T+L-1$. At $T+L$ the two $u$-tips have
+colour $x$ and the two $v$-tips colour $y\ne x$ in both graphs.
+In the next round the $u$-tips have one common signature in $G$.
+Neither has that signature in $H$, since its inward neighbour is
+unchanged and it sees $y$ instead of $x$ across its tip edge.
+Neither $v$-tip can acquire the signature, since its own old colour
+is $y$. Every other vertex still agrees by name, so the multiplicity
+of this signature drops by two.
+\end{proof}
+
+\newpage
+\section{One gap for all orders}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+Write $n-81=6q+r$, with $0\le r<6$, and choose
+\[
+ h=q+2,\qquad L=r+1,\qquad p=66-11L .
+\]
+Then $h\ge2$, $1\le L\le6$, and $p\ge0$. Add $p$ isolated vertices
+to each of the graphs of Section~3. This changes no old colour, and
+the isolated vertices contribute equal multisets in every round.
+The number of vertices in either graph is
+\[
+ 6h+2+12L+p=6h+68+L=6q+81+r=n .
+\]
+By Lemma~\ref{lem:switch} the first distinguishing round is exactly
+\[
+ T+L+1=6h+2+L=n-66 .
+\]
+The degree bound is unchanged. In particular, these equalities
+hold at every order in the stated range, not just along a subsequence.
+\end{proof}
+
+\noindent
+The role of $L$ is to change the distinguishing round by one for
+each additional edge of arm length. Since that change costs twelve
+vertices, the common padding decreases by eleven. For instance,
+$n=81$ uses $(h,L,p)=(2,1,55)$ and $n=86$ uses $(2,6,0)$.
+
+\section{Verification and scope}
+
+The accompanying Lean~4 formalisation encodes a finite graph by an
+exhaustive duplicate-free vertex list and symmetric, duplicate-free,
+loopless neighbour lists. The theorem \code{TiedTips.terminal} proves
+the timing at $C_h$; \code{coreTransfer}, \code{armSlow} and
+\code{armFast} cover the decoration and propagation. The predicate
+\code{firstAt} compares the two tagged summands of a disjoint union,
+and \code{transfer} verifies equality through the preceding round
+and inequality of the final histograms. The restriction to the actual
+finite vertex set is proved in \code{restrictWitness}. The final
+theorem \code{TiedTips.allOrders} gives \code{Witness n (n-66)} for
+every natural number $n\ge81$, including the degree bound.
+
+A fresh Lean~4.33.1 build checked all 11 modules. The core uses only
+\code{Init}; 37 probes found no axioms beyond \code{propext},
+\code{Classical.choice} and \code{Quot.sound}. In \code{Standard.lean}
+three axiom-free definitional equalities identify the quotient, update
+and histogram with their Mathlib multiset counterparts.
+Two exact Python checks compare all orders from
+81 to 200: one interns signatures jointly, the other counts neighbours
+in partition classes on the union. The first also checks the complete
+core schedule for $2\le h\le21$. These finite tests do not substitute
+for the general proof.
+
+\paragraph{Disclosure.}
+This is an independent preprint, not a peer-reviewed publication.
+AI assistance was used extensively in the mathematical development,
+writing, formalisation and verification.
+
+\begin{thebibliography}{9}
+\bibitem{KdM}
+Sandra Kiefer and T.~Devini de Mel.
+\emph{A Classification of Long-Refinement Graphs for Colour Refinement}.
+SODA 2026. \href{https://doi.org/10.1137/1.9781611978971.18}{doi:10.1137/1.9781611978971.18}.
+The question and conventions here follow the
+\href{https://arxiv.org/pdf/2510.20802}{authors' full version},
+\S3, Definition~4.1 and \S\S8--9, pp.~39--41.
+
+\bibitem{KM}
+Sandra Kiefer and B.~D.~McKay.
+\emph{The Iteration Number of Colour Refinement}.
+ICALP 2020, Article~73.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2020.73}{doi:10.4230/LIPIcs.ICALP.2020.73}.
+See Notation~17 and Theorem~18; the corresponding result is
+Theorem~5.1 of the \href{https://arxiv.org/pdf/2005.10182}{full version}.
+\end{thebibliography}
+\end{document}
